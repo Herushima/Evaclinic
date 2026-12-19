@@ -164,6 +164,47 @@ input[type=text],input[type=tel]{padding:1.2rem 1.4rem;margin-bottom:.2rem}
   .done{padding-top:7rem}
 }
 .wr{position:relative}
+
+/* identitas: anonim / pakai nama */
+.idcard{padding-bottom:1.6rem}
+.idopts{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.3rem}
+.idopt{display:flex;flex-direction:column;align-items:center;gap:.35rem;padding:1.1rem .6rem 1rem;border:1.5px solid var(--line);border-radius:1.6rem;background:linear-gradient(90deg,#fff0f4,#fff8fa);font:inherit;cursor:pointer;color:var(--ink);transition:all .15s;position:relative}
+.idopt .ci{width:5.4rem;height:5.4rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff5f8,#fddbe5);display:grid;place-items:center;margin-bottom:.2rem}
+.idopt .ci svg{width:3.8rem;height:3.8rem}
+.idopt b{font-size:1.4rem;color:var(--maroon);font-weight:800}
+.idopt small{font-size:1.05rem;color:var(--mute)}
+.idopt:active{transform:scale(.97)}
+.idopt.on{border-color:var(--pink);background:#fff;box-shadow:0 0 0 .3rem rgba(239,111,150,.2)}
+.idopt .ok{position:absolute;right:.7rem;top:.7rem;width:2.1rem;height:2.1rem;border-radius:50%;background:var(--pink);display:none;place-items:center}
+.idopt.on .ok{display:grid}
+.idopt .ok svg{width:1.2rem;height:1.2rem}
+.idform{display:none;margin-top:.6rem}
+.idform.show{display:block;animation:fadeUp .3s ease both}
+.idform label{display:block;font-size:1.2rem;font-weight:700;color:var(--maroon);margin:1rem 0 .6rem .4rem}
+.idform .req{color:var(--pink)}
+.idnote{margin:1.1rem .4rem 0;font-size:1.1rem;line-height:1.4rem;color:var(--mute);text-align:center}
+
+/* pilihan cepat (chip ikon ala Gojek) */
+.cp{display:none;margin-top:1.4rem;padding-top:1.3rem;border-top:1px dashed #f6c3d3}
+.cp.show{display:block;animation:fadeUp .35s ease both}
+.cp h3{margin:0;text-align:center;font-size:1.4rem;font-weight:800;color:var(--maroon)}
+.cp .cps{margin:.3rem 0 0;text-align:center;font-size:1.05rem;color:var(--mute)}
+.chips{display:flex;gap:.9rem;overflow-x:auto;scroll-snap-type:x proximity;padding:1.1rem 1.5rem 1rem;margin:0 -1.5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;width:8.4rem;background:none;border:0;padding:0;font:inherit;text-align:center;cursor:pointer;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.chip .cc{position:relative;width:6.6rem;height:6.6rem;border-radius:50%;display:grid;place-items:center;border:.25rem solid transparent;transition:transform .15s,border-color .15s,box-shadow .15s}
+.chip .cc>svg{width:4.4rem;height:4.4rem}
+.chip .lb{font-size:1.1rem;font-weight:700;line-height:1.3rem;color:var(--ink)}
+.chip:active .cc{transform:scale(.92)}
+.chip.on .cc{border-color:var(--pink);box-shadow:0 0 0 .3rem rgba(239,111,150,.22);transform:scale(1.05)}
+.chip.on .lb{color:var(--pink)}
+.chip .ck{position:absolute;right:-.3rem;top:-.3rem;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--pink);display:none;place-items:center;border:.2rem solid #fff}
+.chip.on .ck{display:grid}
+.chip .ck svg{width:1.2rem;height:1.2rem}
+@media (min-width:900px){
+  .chips{flex-wrap:wrap;overflow:visible;justify-content:center;margin:0;padding:1.1rem 0 .6rem}
+  .idcard{max-width:46rem;margin:0 auto 1.7rem}
+}
 </style>
 </head>
 <body>
@@ -238,6 +279,21 @@ input[type=text],input[type=tel]{padding:1.2rem 1.4rem;margin-bottom:.2rem}
       <i></i></div>
     </section>
 
+    <section class="card idcard" id="idcard">
+      <div class="hd"><div class="ico"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="#fff" stroke="#8a2a52" stroke-width="1.5"/><path d="M6 14a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v4H6z" fill="#f0608c"/><path d="M24 16c-2.2-1.4-3.2-2.5-3.2-3.8a1.6 1.6 0 0 1 3.2-.5 1.6 1.6 0 0 1 3.2.5c0 1.3-1 2.4-3.2 3.8z" fill="#fff"/><circle cx="16" cy="28" r="4.2" fill="#ffb3c8" stroke="#8a2a52" stroke-width="1.2"/><path d="M9.5 36c1-3 3.2-4.2 6.5-4.2s5.5 1.2 6.5 4.2z" fill="#ffb3c8" stroke="#8a2a52" stroke-width="1.2"/><path d="M27 26h11M27 32h8" stroke="#f4a9bf" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="tx"><h2>Penilaian ini atas nama siapa?</h2><p class="crit">Pilih tetap anonim, atau sertakan nama Anda agar kami bisa menindaklanjuti.</p></div></div>
+      <div class="idopts" role="radiogroup" aria-label="Identitas penilai">
+        <button type="button" class="idopt on" data-m="anonim" role="radio" aria-checked="true"><span class="ci"><svg viewBox="0 0 48 48"><circle cx="24" cy="25" r="16" fill="#ffe1c8" stroke="#8a2a52" stroke-width="1.5"/><path d="M9 21c1-9 8-14 15-14s14 5 15 14c-4-4-9-6-15-6s-11 2-15 6z" fill="#8a2a52"/><rect x="11" y="22" width="11" height="8" rx="3.5" fill="#4a2a3a"/><rect x="26" y="22" width="11" height="8" rx="3.5" fill="#4a2a3a"/><path d="M22 25h4" stroke="#4a2a3a" stroke-width="2"/><path d="M14 24.5l3-.5M29 24.5l3-.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><path d="M19 36q5 4 10 0" stroke="#8a2a52" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="33" r="2.2" fill="#ff9db8" opacity=".8"/><circle cx="35.5" cy="33" r="2.2" fill="#ff9db8" opacity=".8"/></svg></span><b>Anonim</b><small>Tanpa nama</small><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+        <button type="button" class="idopt" data-m="nama" role="radio" aria-checked="false"><span class="ci"><svg viewBox="0 0 48 48"><rect x="6" y="9" width="36" height="30" rx="5" fill="#fff" stroke="#8a2a52" stroke-width="1.5"/><path d="M6 14a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5v4H6z" fill="#f0608c"/><path d="M24 16c-2.2-1.4-3.2-2.5-3.2-3.8a1.6 1.6 0 0 1 3.2-.5 1.6 1.6 0 0 1 3.2.5c0 1.3-1 2.4-3.2 3.8z" fill="#fff"/><circle cx="16" cy="28" r="4.2" fill="#ffb3c8" stroke="#8a2a52" stroke-width="1.2"/><path d="M9.5 36c1-3 3.2-4.2 6.5-4.2s5.5 1.2 6.5 4.2z" fill="#ffb3c8" stroke="#8a2a52" stroke-width="1.2"/><path d="M27 26h11M27 32h8" stroke="#f4a9bf" stroke-width="2.4" stroke-linecap="round"/></svg></span><b>Pakai Nama</b><small>Tulis nama Anda</small><span class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>
+      </div>
+      <div class="idform" id="idform">
+        <label for="nama">Nama Anda <span class="req">*</span></label>
+        <input type="text" id="nama" maxlength="80" placeholder="Contoh: Ibu Sari" autocomplete="name">
+        <label for="hp">No. WhatsApp (opsional)</label>
+        <input type="tel" id="hp" maxlength="20" inputmode="tel" placeholder="Jika bersedia dihubungi kembali">
+      </div>
+      <p class="idnote" id="idnote">Penilaian Anda akan dikirim tanpa nama.</p>
+    </section>
+
     <div id="aspects"></div>
 
     <details class="opt">
@@ -248,10 +304,6 @@ input[type=text],input[type=tel]{padding:1.2rem 1.4rem;margin-bottom:.2rem}
       <input type="text" id="namaDokter" maxlength="80" placeholder="Contoh: dr. …">
       <label for="namaTerapis">Nama therapist / perawat</label>
       <input type="text" id="namaTerapis" maxlength="80" placeholder="Boleh dikosongkan">
-      <label for="nama">Nama Anda</label>
-      <input type="text" id="nama" maxlength="80" placeholder="Boleh dikosongkan">
-      <label for="hp">No. WhatsApp</label>
-      <input type="tel" id="hp" maxlength="20" inputmode="tel" placeholder="Jika bersedia dihubungi kembali">
     </details>
     <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
   </main>
@@ -319,8 +371,35 @@ var ASPEK = [
   {k:"fasilitas",t:"Fasilitas Klinik",    p:"fasilitas klinik",    d:"Kebersihan, kenyamanan, aroma, suhu ruangan, privasi pasien"}
 ];
 
+var CI={
+  ramah:'<svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="15" fill="#ffe1c8" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M17 24q2-3 4 0M27 24q2-3 4 0" fill="none" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M18 31q6 6 12 0" fill="none" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="15.5" cy="30" r="2.3" fill="#ff9db8" opacity=".85"/><circle cx="32.5" cy="30" r="2.3" fill="#ff9db8" opacity=".85"/><path d="M39 5l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#ffc94d"/><path d="M13 12c2-4 6-6 11-6" fill="none" stroke="#ff7ea3" stroke-width="3" stroke-linecap="round"/></svg>',
+  registrasi:'<svg viewBox="0 0 48 48"><rect x="11" y="9" width="26" height="33" rx="4" fill="#fff" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="18" y="6" width="12" height="7" rx="2.5" fill="#f0608c" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M16 19h16" stroke="#f4a9bf" stroke-width="2" stroke-linecap="round"/><path d="M24 37c-6-4-9-7-9-11a4.5 4.5 0 0 1 9-1.5A4.5 4.5 0 0 1 33 26c0 4-3 7-9 11z" fill="#ff7ea3" stroke="#8a2a52" stroke-width="1.2"/><path d="M20 28l3 3 5-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  info:'<svg viewBox="0 0 48 48"><path d="M9 11h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H22l-8 7v-7h-5a4 4 0 0 1-4-4V15a4 4 0 0 1 4-4z" fill="#fff" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="17.5" r="2" fill="#f0608c"/><rect x="22.3" y="21.5" width="3.4" height="8" rx="1.7" fill="#f0608c"/><path d="M41 4.4l1.08 2.52 2.52 1.08-2.52 1.08-1.08 2.52-1.08-2.52-2.52-1.08 2.52-1.08z" fill="#ffc94d"/></svg>',
+  tampil:'<svg viewBox="0 0 48 48"><rect x="17" y="29" width="14" height="13" rx="2" fill="#e0356f" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="16" y="22" width="16" height="8" rx="1.5" fill="#ffc94d" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 22V13.5L24 6l5 7.5V22z" fill="#ff6a9a" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 32v7" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M22 13l1.5-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".8"/><path d="M38 8l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2z" fill="#ffc94d"/><path d="M10 15.2l0.84 1.9599999999999997 1.9599999999999997 0.84-1.9599999999999997 0.84-0.84 1.9599999999999997-0.84-1.9599999999999997-1.9599999999999997-0.84 1.9599999999999997-0.84z" fill="#ffc94d"/></svg>',
+  payment:'<svg viewBox="0 0 48 48"><rect x="5" y="13" width="38" height="25" rx="4" fill="#ffb3c8" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="5" y="19" width="38" height="6" fill="#8a2a52"/><rect x="10" y="30" width="13" height="3" rx="1.5" fill="#fff"/><path d="M35 30.36c-1.8900000000000001 -1.26 -3.045 -2.3100000000000005 -3.045 -3.465a1.47 1.47 0 0 1 3.045 -0.42000000000000004a1.47 1.47 0 0 1 3.045 0.42000000000000004c0 1.1550000000000002 -1.1550000000000002 2.205 -3.045 3.465z" fill="#fff"/><path d="M41 5.4l1.08 2.52 2.52 1.08-2.52 1.08-1.08 2.52-1.08-2.52-2.52-1.08 2.52-1.08z" fill="#ffc94d"/></svg>',
+  edukasi:'<svg viewBox="0 0 48 48"><path d="M6 14c6-2 13-1 18 3v24c-5-4-12-5-18-3z" fill="#fff" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M42 14c-6-2-13-1-18 3v24c5-4 12-5 18-3z" fill="#ffe1ea" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M10 21c3-.8 7-.6 10 .8M10 27c3-.8 7-.6 10 .8M38 21c-3-.8-7-.6-10 .8M38 27c-3-.8-7-.6-10 .8" fill="none" stroke="#f4a9bf" stroke-width="1.6" stroke-linecap="round"/><path d="M24 9.120000000000001c-2.8800000000000003 -1.92 -4.64 -3.5200000000000005 -4.64 -5.28a2.2399999999999998 2.2399999999999998 0 0 1 4.64 -0.6400000000000001a2.2399999999999998 2.2399999999999998 0 0 1 4.64 0.6400000000000001c0 1.7600000000000002 -1.7600000000000002 3.3600000000000003 -4.64 5.28z" fill="#ff6a9a"/></svg>',
+  serum:'<svg viewBox="0 0 48 48"><rect x="20" y="4" width="8" height="11" rx="4" fill="#ff7ea3" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="18" y="14" width="12" height="4" rx="1" fill="#ffc94d" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="13" y="18" width="22" height="24" rx="6" fill="#ffe1ea" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M13.6 31h20.8v5a6 6 0 0 1-6 6H19.6a6 6 0 0 1-6-6z" fill="#ffb3c8"/><path d="M24 36c-2.6-1.7-4-3-4-4.6a2 2 0 0 1 4-.6 2 2 0 0 1 4 .6c0 1.6-1.4 2.9-4 4.6z" fill="#e0356f"/><path d="M41 6.4l1.08 2.52 2.52 1.08-2.52 1.08-1.08 2.52-1.08-2.52-2.52-1.08 2.52-1.08z" fill="#ffc94d"/></svg>',
+  profesional:'<svg viewBox="0 0 48 48"><path d="M16 28l-5 15 7-3 3 5 5-15z" fill="#ff7ea3" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 28l5 15-7-3-3 5-5-15z" fill="#f0608c" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="19" r="13" fill="#ffd25e" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="19" r="8.5" fill="#ffe58f" stroke="#d9a521" stroke-width="1"/><path d="M24 13l2.1 4.3 4.7.7-3.4 3.3.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.4-3.3 4.7-.7z" fill="#e0356f"/></svg>',
+  masker:'<svg viewBox="0 0 48 48"><ellipse cx="24" cy="25" rx="14" ry="18" fill="#fff" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="18" cy="22" rx="3.6" ry="2.1" fill="#ffd0dd" stroke="#8a2a52" stroke-width="1.1"/><ellipse cx="30" cy="22" rx="3.6" ry="2.1" fill="#ffd0dd" stroke="#8a2a52" stroke-width="1.1"/><ellipse cx="24" cy="34" rx="4.2" ry="2.3" fill="#ffd0dd" stroke="#8a2a52" stroke-width="1.1"/><path d="M24 25v5" stroke="#f4a9bf" stroke-width="1.6" stroke-linecap="round"/><path d="M24 12.84c-2.16 -1.44 -3.48 -2.64 -3.48 -3.9599999999999995a1.68 1.68 0 0 1 3.48 -0.48a1.68 1.68 0 0 1 3.48 0.48c0 1.32 -1.32 2.52 -3.48 3.9599999999999995z" fill="#ff6a9a"/><circle cx="14" cy="29" r="2" fill="#ff9db8" opacity=".7"/><circle cx="34" cy="29" r="2" fill="#ff9db8" opacity=".7"/><path d="M42 5.4l1.08 2.52 2.52 1.08-2.52 1.08-1.08 2.52-1.08-2.52-2.52-1.08 2.52-1.08z" fill="#ffc94d"/></svg>',
+  perhatian:'<svg viewBox="0 0 48 48"><path d="M24 31C12 24 8.5 18.5 8.5 14a7.5 7.5 0 0 1 15.5-2.5A7.5 7.5 0 0 1 39.5 14C39.5 18.5 36 24 24 31z" fill="#ff6a9a" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M13 15a4 4 0 0 1 4-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M5 33c0 7 6 11 19 11s19-4 19-11c-4 3-9 4-19 4S9 36 5 33z" fill="#ffd9b8" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M41 6.8l0.96 2.2399999999999998 2.2399999999999998 0.96-2.2399999999999998 0.96-0.96 2.2399999999999998-0.96-2.2399999999999998-2.2399999999999998-0.96 2.2399999999999998-0.96z" fill="#ffc94d"/></svg>',
+  bersih:'<svg viewBox="0 0 48 48"><path d="M22 5l4.2 12.8L39 22l-12.8 4.2L22 39l-4.2-12.8L5 22l12.8-4.2z" fill="#9fe3f5" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="37" cy="36" r="6" fill="#e8fbff" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M34.5 34a3 3 0 0 1 2-1.8" fill="none" stroke="#9fe3f5" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="38" r="3.6" fill="#e8fbff" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="39" cy="9" r="2" fill="#ff9db8"/><path d="M11 7.8l0.96 2.2399999999999998 2.2399999999999998 0.96-2.2399999999999998 0.96-0.96 2.2399999999999998-0.96-2.2399999999999998-2.2399999999999998-0.96 2.2399999999999998-0.96z" fill="#ffc94d"/></svg>',
+  sofa:'<svg viewBox="0 0 48 48"><rect x="10" y="12" width="28" height="18" rx="7" fill="#ffb3c8" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="7" y="26" width="34" height="12" rx="5" fill="#ff7ea3" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="4" y="20" width="9" height="19" rx="4.5" fill="#f0608c" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="35" y="20" width="9" height="19" rx="4.5" fill="#f0608c" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M12 39v4M36 39v4" stroke="#8a2a52" stroke-width="2.6" stroke-linecap="round"/><path d="M24 18.52c-1.9800000000000002 -1.32 -3.19 -2.4200000000000004 -3.19 -3.63a1.54 1.54 0 0 1 3.19 -0.44000000000000006a1.54 1.54 0 0 1 3.19 0.44000000000000006c0 1.2100000000000002 -1.2100000000000002 2.3100000000000005 -3.19 3.63z" fill="#fff"/></svg>',
+  lilin:'<svg viewBox="0 0 48 48"><path d="M24 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#ffc94d" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 10c2 2.5 3 4 3 5.5a3 3 0 0 1-6 0c0-1.5 1-3 3-5.5z" fill="#ff7a59"/><path d="M24 21v4" stroke="#8a2a52" stroke-width="2" stroke-linecap="round"/><rect x="11" y="25" width="26" height="18" rx="5" fill="#ffe1ea" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M11.8 32h24.4v6a5 5 0 0 1-5 5H16.8a5 5 0 0 1-5-5z" fill="#ffb3c8"/><path d="M24 32.88c-1.62 -1.08 -2.61 -1.9800000000000002 -2.61 -2.9699999999999998a1.26 1.26 0 0 1 2.61 -0.36000000000000004a1.26 1.26 0 0 1 2.61 0.36000000000000004c0 0.9900000000000001 -0.9900000000000001 1.8900000000000001 -2.61 2.9699999999999998z" fill="#fff"/></svg>',
+  suhu:'<svg viewBox="0 0 48 48"><path d="M17 10a5 5 0 0 1 10 0v17a8.5 8.5 0 1 1-10 0z" fill="#fff" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><rect x="20" y="16" width="4" height="18" rx="2" fill="#6ec9e8"/><circle cx="22" cy="34" r="5" fill="#6ec9e8"/><path d="M38 8v13M32.4 11.5l11.2 6M43.6 11.5l-11.2 6" stroke="#6ec9e8" stroke-width="2.2" stroke-linecap="round"/></svg>',
+  privasi:'<svg viewBox="0 0 48 48"><path d="M16 22v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#c98ab0" stroke-width="3.6" stroke-linecap="round"/><path d="M16 22v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#8a2a52" stroke-width="1" stroke-linecap="round"/><rect x="9" y="21" width="30" height="22" rx="6" fill="#ff7ea3" stroke="#8a2a52" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M24 31.84c-2.16 -1.44 -3.48 -2.64 -3.48 -3.9599999999999995a1.68 1.68 0 0 1 3.48 -0.48a1.68 1.68 0 0 1 3.48 0.48c0 1.32 -1.32 2.52 -3.48 3.9599999999999995z" fill="#fff"/><path d="M40 8.8l0.96 2.2399999999999998 2.2399999999999998 0.96-2.2399999999999998 0.96-0.96 2.2399999999999998-0.96-2.2399999999999998-2.2399999999999998-0.96 2.2399999999999998-0.96z" fill="#ffc94d"/></svg>'
+};
+
+// pilihan cepat per aspek: [label, ikon, warna latar]
+var CHIPS = {
+  cs:[["Keramahan","ramah","#ffe3ea"],["Mudah registrasi","registrasi","#fff1d6"],["Info jelas","info","#e6f3ff"],["Penampilan menarik","tampil","#f3e6ff"],["Mudah payment","payment","#e3f7ec"]],
+  dokter:[["Keramahan","ramah","#ffe3ea"],["Edukasi jelas","edukasi","#e6f3ff"],["Rekomendasi treatment","serum","#fff1d6"],["Penampilan menarik","tampil","#f3e6ff"]],
+  terapis:[["Keramahan","ramah","#ffe3ea"],["Profesional","profesional","#fff1d6"],["Tindakan nyaman","masker","#f3e6ff"],["Perhatian pada pasien","perhatian","#e3f7ec"]],
+  fasilitas:[["Kebersihan","bersih","#e0f6fc"],["Kenyamanan","sofa","#ffe3ea"],["Aroma","lilin","#fff1d6"],["Suhu ruangan","suhu","#e6f3ff"],["Privasi pasien","privasi","#f3e6ff"]]
+};
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
 var $ = function(id){return document.getElementById(id)};
-var ratings = {}, sending = false;
+var ratings = {}, picks = {}, sending = false, idMode = 'anonim';
 var starSvg = '<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.9-4.7 4.5 1.2 6.4L12 17.4l-5.7 3.1 1.2-6.4L2.8 9.6l6.4-.9z"/></svg>';
 
 ASPEK.forEach(function(a){
@@ -329,6 +408,7 @@ ASPEK.forEach(function(a){
   card.innerHTML=PET+
     '<div class="hd"><div class="ico">'+ICONS[a.k]+'</div><div class="tx"><h2></h2><p class="crit"></p></div></div>'+
     '<div class="stars" role="radiogroup"></div><div class="rlabel">Ketuk bintang untuk menilai</div>'+
+    '<div class="cp"><h3></h3><p class="cps">Boleh pilih lebih dari satu</p><div class="chips"></div></div>'+
     '<label class="kl">Kritik &amp; saran</label><div class="ta">'+PENCIL+'<textarea rows="1" maxlength="500"></textarea></div>';
   card.querySelector('h2').textContent=a.t;
   card.querySelector('.crit').textContent=a.d;
@@ -343,11 +423,35 @@ ASPEK.forEach(function(a){
       ratings[a.k]=v;
       [].forEach.call(stars.children,function(x){x.classList.toggle('on',+x.dataset.v<=v)});
       lab.textContent=LABELS[v]; check();
+      var cpn=card.querySelector('.cp'); cpn.classList.add('show');
+      cpn.querySelector('h3').textContent = v>=4 ? 'Apa yang membuat Anda terkesan?' : 'Apa yang perlu kami perbaiki?';
     }})(i);
     stars.appendChild(b);
   }
+  picks[a.k]=[];
+  var chBox=card.querySelector('.chips');
+  CHIPS[a.k].forEach(function(c){
+    var cb=document.createElement('button'); cb.type='button'; cb.className='chip'; cb.setAttribute('aria-pressed','false');
+    cb.innerHTML='<span class="cc" style="background:'+c[2]+'">'+CI[c[1]]+'<span class="ck">'+CHECK+'</span></span><span class="lb"></span>';
+    cb.querySelector('.lb').textContent=c[0];
+    cb.onclick=function(){
+      var on=!cb.classList.contains('on'); cb.classList.toggle('on',on); cb.setAttribute('aria-pressed',on);
+      var ix=picks[a.k].indexOf(c[0]);
+      if(on&&ix<0) picks[a.k].push(c[0]); if(!on&&ix>-1) picks[a.k].splice(ix,1);
+    };
+    chBox.appendChild(cb);
+  });
   $('aspects').appendChild(card);
 });
+
+function setId(m){
+  idMode=m;
+  [].forEach.call(document.querySelectorAll('.idopt'),function(b){var on=b.dataset.m===m;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
+  $('idform').classList.toggle('show',m==='nama');
+  $('idnote').textContent = m==='nama' ? 'Nama Anda hanya dipakai untuk tindak lanjut layanan.' : 'Penilaian Anda akan dikirim tanpa nama.';
+  if(m==='nama') setTimeout(function(){$('nama').focus()},120);
+}
+[].forEach.call(document.querySelectorAll('.idopt'),function(b){b.onclick=function(){setId(b.dataset.m)}});
 
 function anyRated(){ return ASPEK.some(function(a){return ratings[a.k]>0}); }
 function check(){ $('send').disabled = !anyRated() || sending; }
@@ -357,6 +461,7 @@ function toast(m){var t=$('toast');t.textContent=m;t.style.display='block';setTi
 
 $('send').onclick=function(){
   if(sending||$('website').value) return;
+  if(idMode==='nama' && !$('nama').value.trim()){ toast('Mohon isi nama Anda, atau pilih Anonim.'); $('nama').focus(); return; }
   var last=0; try{last=+localStorage.getItem('eva_last_rating_ts')||0}catch(e){}
   if(Date.now()-last<30000){ toast('Mohon tunggu sebentar sebelum mengirim lagi.'); return; }
   sending=true; $('send').disabled=true; $('sendTxt').textContent='Mengirim…';
@@ -365,15 +470,18 @@ $('send').onclick=function(){
   ASPEK.forEach(function(a){
     var r=ratings[a.k];
     data[a.k+'_rating']=r||'';
-    data[a.k+'_komentar']=$('k_'+a.k).value.trim();
+    var pil=picks[a.k].join(', ');
+    data[a.k+'_pilihan']=pil;
+    data[a.k+'_komentar']=(pil?'['+pil+'] ':'')+$('k_'+a.k).value.trim();
     if(r){sum+=r;n++}
   });
   data.rata2=n?Math.round(sum/n*100)/100:'';
   data.treatment=$('treatment').value.trim();
   data.nama_dokter=$('namaDokter').value.trim();
   data.nama_terapis=$('namaTerapis').value.trim();
-  data.nama=$('nama').value.trim();
-  data.hp=$('hp').value.trim();
+  data.identitas=idMode==='nama'?'Dengan nama':'Anonim';
+  data.nama=idMode==='nama'?$('nama').value.trim():'Anonim';
+  data.hp=idMode==='nama'?$('hp').value.trim():'';
   data.sumber=qs.get('sumber')||'';
   data.perangkat=/Mobi|Android/i.test(navigator.userAgent)?'HP':'Desktop';
 
@@ -409,7 +517,11 @@ function backToStart(){
   ASPEK.forEach(function(a){
     ratings[a.k]=0;
     var ta=$('k_'+a.k); ta.value=''; ta.style.height='auto';
+    picks[a.k]=[];
   });
+  [].forEach.call(document.querySelectorAll('.chip.on'),function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false')});
+  [].forEach.call(document.querySelectorAll('.cp'),function(p){p.classList.remove('show')});
+  setId('anonim');
   [].forEach.call(document.querySelectorAll('.stars button'),function(b){b.classList.remove('on')});
   [].forEach.call(document.querySelectorAll('.rlabel'),function(l){l.textContent='Ketuk bintang untuk menilai'});
   ['treatment','namaDokter','namaTerapis','nama','hp','website'].forEach(function(id){$(id).value=''});
