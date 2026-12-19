@@ -9,17 +9,23 @@
 <style>
 /* 1rem = 10 "px desain" dari lebar 420 → tampilan skala proporsional di semua HP */
 html{font-size:calc(min(100vw,480px)/42)}
+@media (min-width:600px){html{font-size:calc(min(100vw,640px)/46)}}
+@media (min-width:900px){html{font-size:calc(min(100vw,1200px)/80)}}
 :root{
   --maroon:#701640; --pink:#e0356f; --pink2:#ef6f96; --line:#f4a9bf; --ink:#4a3a41; --mute:#7d6a73;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#fdeef3;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+html,body{margin:0;background:linear-gradient(180deg,#ffeef3 0%,#fff6f9 28%,#fff1f5 100%) fixed #fff3f6;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body{font-size:1.2rem}
-.wrap{max-width:480px;margin:0 auto;min-height:100vh;position:relative;overflow-x:hidden;
-  background:linear-gradient(180deg,#ffeef3 0%,#fff6f9 28%,#fff1f5 100%);padding-top:env(safe-area-inset-top,0px)}
+.wrap{width:100%;min-height:100vh;position:relative;overflow-x:hidden;padding-top:env(safe-area-inset-top,0px)}
+main,.welcome,.done{max-width:42rem;margin-left:auto;margin-right:auto}
+@media (min-width:600px){main,.welcome,.done{max-width:46rem}}
+@media (min-width:900px){main,.welcome,.done{max-width:80rem}}
 
 /* header */
-header{position:relative;height:9rem;display:flex;align-items:center;padding:1.2rem 1.8rem 0;overflow:hidden}
+header{position:relative;height:9rem;display:flex;align-items:center;padding:1.2rem 1.8rem 0;padding-left:max(1.8rem,calc(50% - 21rem + 1.8rem));overflow:hidden}
+@media (min-width:600px){header{padding-left:max(1.8rem,calc(50% - 23rem + 1.8rem))}}
+@media (min-width:900px){header{padding-left:max(1.8rem,calc(50% - 40rem + 1.8rem))}}
 header .wave{position:absolute;left:0;right:0;bottom:0;width:100%;height:3.6rem}
 header .flower{position:absolute;right:-3.2rem;top:-3.6rem;width:13.5rem;height:13.5rem}
 header .fp1{position:absolute;left:61.5%;top:2.2rem;width:1.5rem;height:2.2rem;transform:rotate(60deg);opacity:.85}
@@ -32,7 +38,7 @@ header .fp2{position:absolute;left:67%;top:3.9rem;width:2.4rem;height:3.4rem;tra
 main{padding:.4rem 0 17rem}
 
 /* hero */
-.hero{position:relative;margin:0 .9rem 2.2rem;background:rgba(255,255,255,.88);border:1px solid #fbe0e8;border-radius:2rem;
+.hero{position:relative;width:calc(100% - 1.8rem);max-width:62rem;margin:0 auto 2.2rem;background:rgba(255,255,255,.88);border:1px solid #fbe0e8;border-radius:2rem;
   padding:1.1rem 1.5rem 1.6rem;text-align:center;box-shadow:0 .6rem 2rem rgba(230,100,140,.12)}
 .hero h1{margin:0 0 .65rem;font-size:2rem;line-height:1.2;color:var(--maroon);font-weight:800}
 .hero p{margin:0;font-size:1.2rem;line-height:1.45rem;color:#4d2f3c}
@@ -69,19 +75,19 @@ textarea::placeholder,input::placeholder{color:#7a6870;opacity:1}
 textarea:focus,input:focus{border-color:var(--pink2);box-shadow:0 0 0 .3rem rgba(239,111,150,.16)}
 input[type=text],input[type=tel]{padding:1.2rem 1.4rem;margin-bottom:.2rem}
 
-.opt{margin:0 .9rem 1rem;background:rgba(255,255,255,.82);border:1px dashed var(--line);border-radius:1.9rem;padding:.2rem 1.5rem 1.4rem}
+.opt{width:calc(100% - 1.8rem);max-width:62rem;margin:0 auto 1rem;background:rgba(255,255,255,.82);border:1px dashed var(--line);border-radius:1.9rem;padding:.2rem 1.5rem 1.4rem}
 .opt summary{cursor:pointer;font-weight:800;color:var(--maroon);padding:1.2rem 0;font-size:1.4rem}
 .opt label{display:block;font-size:1.2rem;font-weight:700;color:var(--maroon);margin:1rem 0 .6rem .4rem}
 .hp{position:absolute;left:-9999px;opacity:0;height:0}
 
 /* bar bawah */
-.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;z-index:6;overflow:hidden;
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;z-index:6;overflow:hidden;
   padding:2.6rem 0 calc(1.2rem + env(safe-area-inset-bottom,0px));
   background:linear-gradient(to top,rgba(255,238,243,.98) 62%,rgba(255,238,243,0))}
 .bar .bf{position:absolute;left:-3.2rem;bottom:-3.4rem;width:9.5rem;height:9.5rem;pointer-events:none}
 .bar .bw{position:absolute;right:0;bottom:0;width:60%;height:7rem;pointer-events:none}
 .bar .in{position:relative}
-.send{display:flex;align-items:center;justify-content:center;gap:1.1rem;width:calc(100% - 8.2rem);height:3.7rem;margin:0 auto;border:0;border-radius:999px;
+.send{max-width:42rem;display:flex;align-items:center;justify-content:center;gap:1.1rem;width:calc(100% - 8.2rem);height:3.7rem;margin:0 auto;border:0;border-radius:999px;
   background:linear-gradient(90deg,#f0608c,#e5336f);color:#fff;font:inherit;font-weight:800;font-size:1.9rem;cursor:pointer;
   box-shadow:0 .5rem 1.4rem rgba(229,51,111,.32)}
 .send svg{width:2.3rem;height:2.3rem}
@@ -106,7 +112,7 @@ input[type=text],input[type=tel]{padding:1.2rem 1.4rem;margin-bottom:.2rem}
 .wg .ico{width:3.6rem;height:3.6rem}
 .wg .ico svg{width:2.2rem;height:2.2rem}
 .wg span{font-size:1.2rem;font-weight:700;color:var(--maroon);line-height:1.3}
-.btn{display:flex;align-items:center;justify-content:center;gap:1rem;width:calc(100% - 3rem);height:4.2rem;margin:0 auto;border:0;border-radius:999px;
+.btn{max-width:42rem;display:flex;align-items:center;justify-content:center;gap:1rem;width:calc(100% - 3rem);height:4.2rem;margin:0 auto;border:0;border-radius:999px;
   background:linear-gradient(90deg,#f0608c,#e5336f);color:#fff;font:inherit;font-weight:800;font-size:1.8rem;cursor:pointer;
   box-shadow:0 .5rem 1.4rem rgba(229,51,111,.32);position:relative;animation:pulse 2.4s ease-in-out infinite}
 .btn:active{transform:scale(.98)}
@@ -139,6 +145,25 @@ input[type=text],input[type=tel]{padding:1.2rem 1.4rem;margin-bottom:.2rem}
 @keyframes ripple{from{transform:scale(1);opacity:.7}to{transform:scale(1.7);opacity:0}}
 @keyframes twinkle{0%,100%{opacity:.25;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
 @keyframes shrink{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* tablet tegak & layar lebar */
+@media (min-width:900px){
+  #aspects{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem;padding:0 .9rem;margin-bottom:1.7rem}
+  #aspects .card{margin:0}
+  .hd{min-height:6.6rem}
+  .welcome{padding:2rem 1.5rem 3rem}
+  .wcard{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:2rem;padding:3.4rem 3.6rem;max-width:72rem;margin:0 auto;text-align:center}
+  .wcard .wlogo{margin:0}
+  .wcard .wlogo img{height:30rem}
+  .wr{position:relative}
+  .welcome h1{font-size:3.2rem}
+  .welcome .lead{max-width:none}
+  .wgrid{margin:2rem 0}
+  .btn{width:100%}
+  .send{width:36rem}
+  .done{padding-top:7rem}
+}
+.wr{position:relative}
 </style>
 </head>
 <body>
@@ -185,6 +210,7 @@ input[type=text],input[type=tel]{padding:1.2rem 1.4rem;margin-bottom:.2rem}
       <svg class="pet" viewBox="0 0 62 75" aria-hidden="true"><use href="#petal" x="22" y="2" width="16" height="24" transform="rotate(35 30 14)" opacity=".9"/><use href="#petal" x="38" y="30" width="15" height="22" transform="rotate(-18 45 41)" opacity=".8"/></svg>
       <svg class="wf" aria-hidden="true"><use href="#flower"/></svg>
       <div class="wlogo"><img data-logo alt="EVA Beauty Clinic"></div>
+      <div class="wr">
       <p class="kick">Selamat datang</p>
       <h1>Kecantikan Anda,<br>Prioritas Kami</h1>
       <p class="lead">Terima kasih sudah memilih EvaClinic. Ceritakan pengalaman Anda hari ini. Setiap bintang dan saran Anda membantu kami melayani lebih baik.</p>
@@ -194,6 +220,7 @@ input[type=text],input[type=tel]{padding:1.2rem 1.4rem;margin-bottom:.2rem}
         Mulai Penilaian
       </button>
       <p class="wnote">Hanya butuh sekitar 1 menit</p>
+      </div>
     </div>
   </section>
 
